@@ -1,0 +1,31 @@
+# Testes dos trechos publicados e conferência dos hashes. Só roda com o repositório público: enquanto ele for
+# privado, o trabalho é pulado e não gasta minuto. Token só de leitura, sem segredo e sem instalar nada.
+name: testes dos trechos
+
+on:
+  push:
+    branches: [main]
+  public:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  trechos:
+    if: ${{ !github.event.repository.private }}
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    container: python:${{ matrix.python }}-slim
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683  # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Testes dos trechos
+        run: python -B -m unittest discover -s trechos -v
+      - name: Hash do relatório e das imagens
+        run: sha256sum --check evidencias/SHA256SUMS
