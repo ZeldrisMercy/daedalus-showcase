@@ -1,0 +1,367 @@
+DAEDALUS · bateria completa de testes automatizados / full automated test battery
+
+Data / date:            2026-12-27
+Código / code:          commit 6385c20 do repositório privado / of the private repository
+Comando / command:      python3 -B -S -m unittest discover -s tests
+Python 3.11, 3.12, 3.13: Ran 284 tests · OK  (Linux x86-64, numa cópia do repositório / in a copy)
+GitHub Actions:         bateria completa em Python 3.9 e 3.12, módulos do host em Python 3.8: success (2026-12-22, mesmo commit)
+                        full battery on Python 3.9 and 3.12, host modules on Python 3.8: success (same commit)
+
+Esta lista é um registro, não uma prova independente: o código é fechado e quem está de fora não consegue repetir
+a bateria. O que qualquer pessoa pode conferir são os testes da pasta trechos, que rodam em público no GitHub Actions.
+This list is a record, not independent proof: the code is closed. What anyone can check are the tests in trechos/,
+which run in public on GitHub Actions.
+
+----------------------------------------------------------------------------------------------------
+Coletor, SSH e lote / Collector, SSH and batch: 49
+
+test_coletor (39)
+  ok  Allowlist.test_budget
+  ok  Allowlist.test_esxcli_only_get_or_list
+  ok  Allowlist.test_fields_reject_injection
+  ok  Allowlist.test_lynis_profile_blocks_package_managers
+  ok  Allowlist.test_no_write_verbs
+  ok  Allowlist.test_pvesh_only_get
+  ok  Allowlist.test_real_runner_failures_are_reasons
+  ok  Command.test_collect_and_cross
+  ok  Command.test_cross_esxi_needs_the_cve_list
+  ok  Command.test_cross_goes_on_without_the_host_packages
+  ok  Command.test_fixtures_are_reproducible
+  ok  Command.test_missing_folder
+  ok  Command.test_unknown_platform
+  ok  Crossing.test_bad_kev
+  ok  Crossing.test_cross
+  ok  Debian.test_compare
+  ok  Debian.test_installed
+  ok  Files.test_symlinked_os_release_and_fifo
+  ok  Guests.test_eol
+  ok  LynisReport.test_missing_copy_is_a_reason
+  ok  LynisReport.test_parse_real_report
+  ok  Simulated.test_empty_host_reports_every_gap
+  ok  Simulated.test_esxi
+  ok  Simulated.test_html_escapes_host_data
+  ok  Simulated.test_pve
+  ok  Simulated.test_pve_without_guests
+  ok  SingleFile.test_build_is_reproducible_and_complete
+  ok  SingleFile.test_cleanup_findings
+  ok  SingleFile.test_collector_rechecks_its_own_hash
+  ok  SingleFile.test_cvss_preference
+  ok  SingleFile.test_download_falls_back_to_newest_saved_copy
+  ok  SingleFile.test_download_never_overwrites
+  ok  SingleFile.test_offline_never_downloads
+  ok  SingleFile.test_remote_keeps_the_report_when_the_crossing_fails
+  ok  SingleFile.test_remote_refuses_a_changed_file
+  ok  SingleFile.test_remote_refuses_bad_vm_list
+  ok  SingleFile.test_remote_reports_what_was_left
+  ok  SingleFile.test_remote_round_trip_with_cve_cvss_kev
+  ok  SingleFile.test_remote_script_checks_hash_first
+
+test_destino (5)
+  ok  Destination.test_ip_dns_alias_and_port
+  ok  Destination.test_option_injection_and_odd_destinations_refused
+  ok  Destination.test_port_in_destination_wins_over_option
+  ok  Destination.test_ssh_keeps_user_config_and_ends_options
+  ok  Destination.test_vsphere_address
+
+test_lote (5)
+  ok  Batch.test_bad_list
+  ok  Batch.test_hosts_run_one_after_another
+  ok  Batch.test_one_failure_does_not_stop_the_rest
+  ok  Protection.test_open_folder_is_refused
+  ok  Protection.test_results_never_enter_the_repository
+
+----------------------------------------------------------------------------------------------------
+Dentro das VMs e contêineres / Inside VMs and containers: 64
+
+test_convidados (10)
+  ok  Collection.test_agent_failures
+  ok  Collection.test_commands_are_listings_only
+  ok  Collection.test_simulated_guests_and_reasons
+  ok  Crossing.test_sample_of_real_records
+  ok  EndToEnd.test_collect_and_cross_guests
+  ok  Parsing.test_ecosystems
+  ok  Parsing.test_ranges
+  ok  Parsing.test_real_package_lists
+  ok  Versions.test_cvss_official_examples
+  ok  Versions.test_rpm_matches_rpm_4_16
+
+test_convidados_seg (21)
+  ok  Blockers.test_agent_refusal_explained
+  ok  Blockers.test_hardeningkitty_blockers
+  ok  Blockers.test_hardeningkitty_skips_blocked_vm_before_writing
+  ok  Blockers.test_hk_failure_explained
+  ok  LinuxConfig.test_apt_unattended_flags
+  ok  LinuxConfig.test_booted_vm_findings
+  ok  LinuxConfig.test_cut_or_strange_output_is_a_gap_not_an_error
+  ok  LinuxConfig.test_effective_sshd_wins_over_file
+  ok  LinuxConfig.test_firewall_service_or_ufw_counts
+  ok  LinuxConfig.test_lab_vm_gap_reaches_the_report
+  ok  LinuxConfig.test_old_answers_keep_working
+  ok  LinuxConfig.test_real_ss_with_telnet_and_tftp
+  ok  LinuxConfig.test_real_sshd_and_netstat
+  ok  LinuxConfig.test_script_never_touches_netfilter_or_modules
+  ok  Parse.test_linux_real_container_output
+  ok  Parse.test_linux_signs
+  ok  Parse.test_windows_findings_from_lab
+  ok  Parse.test_windows_single_values_become_lists
+  ok  Scripts.test_allowlist_formats
+  ok  Scripts.test_scripts_read_only
+  ok  Scripts.test_windows_script_uses_single_quotes_only
+
+test_esxi_convidados (25)
+  ok  EndToEnd.test_account_created_used_and_removed_even_when_api_fails
+  ok  EndToEnd.test_account_left_behind_is_a_high_finding_with_commands
+  ok  EndToEnd.test_guests_cross_without_the_esxi_cve_list
+  ok  EndToEnd.test_password_found_in_a_host_log_is_reported_not_edited
+  ok  EsxiChecks.test_blocked_guest_gets_nothing
+  ok  EsxiChecks.test_existing_file_is_never_overwritten
+  ok  EsxiChecks.test_failed_audit_still_cleans_up
+  ok  EsxiChecks.test_hardeningkitty_runs_and_cleans_up
+  ok  EsxiChecks.test_linux_signs_through_vmware_tools
+  ok  EsxiChecks.test_upload_never_overwrites
+  ok  EsxiChecks.test_without_flag_no_upload
+  ok  GuestReading.test_no_prompt_without_terminal
+  ok  GuestReading.test_reads_skips_and_keeps_audit_without_password
+  ok  GuestReading.test_refused_credentials_become_a_gap
+  ok  HostSideLocalSession.test_connect_local_reads_the_ticket_file_once
+  ok  HostSideLocalSession.test_reads_with_the_local_ticket_and_keeps_no_password
+  ok  Interrupted.test_ctrl_c_during_prompts_creates_nothing_on_the_host
+  ok  Interrupted.test_ctrl_c_during_the_account_path_still_removes_the_account
+  ok  Interrupted.test_local_session_path_needs_no_account
+  ok  PasswordNeverOnCommandLine.test_removal_session_sends_the_password_on_stdin_only
+  ok  TemporaryAccount.test_create_logs_no_password_and_pins_certificate
+  ok  TemporaryAccount.test_hidden_removal_mode_refuses_foreign_accounts
+  ok  TemporaryAccount.test_lockdown_creates_nothing
+  ok  TemporaryAccount.test_removal_is_checked_against_the_lists
+  ok  TemporaryAccount.test_role_id_only_for_our_own_role
+
+test_hk_convidado (8)
+  ok  Eligibility.test_reasons
+  ok  Orchestration.test_each_failure_has_a_reason_and_still_cleans
+  ok  Orchestration.test_findings
+  ok  Orchestration.test_success_reads_report_and_cleans
+  ok  Orchestration.test_timeout_leaves_files_and_says_where
+  ok  Safety.test_guest_allowlist
+  ok  Safety.test_scripts_only_audit
+  ok  Safety.test_vendored_files
+
+----------------------------------------------------------------------------------------------------
+Cruzamento com CVE, CVSS e KEV / Crossing with CVE, CVSS and KEV: 40
+
+test_cvelist (10)
+  ok  EndToEnd.test_esxi
+  ok  EndToEnd.test_pve_own_packages
+  ok  Esxi.test_host_version
+  ok  Esxi.test_old_70_build
+  ok  Esxi.test_update_lines
+  ok  Parsing.test_fixed_builds_in_vendor_text
+  ok  Parsing.test_index_keeps_vendor_records_only
+  ok  Parsing.test_release_urls
+  ok  Parsing.test_sources
+  ok  Proxmox.test_packages
+
+test_msrc (9)
+  ok  Cross.test_download_window
+  ok  Cross.test_missing_fixes
+  ok  Cross.test_target_needs_ubr
+  ok  Documents.test_builds
+  ok  Documents.test_month_names
+  ok  Documents.test_months_since_uses_official_urls_only
+  ok  EndToEnd.test_cruzar_windows
+  ok  Index.test_fields
+  ok  Index.test_server_and_client_share_a_build
+
+test_programas_win (14)
+  ok  Cross.test_empty_and_strange_inventories
+  ok  Cross.test_exact_tested_version
+  ok  Cross.test_lab_server_2012
+  ok  Cross.test_lab_server_2022
+  ok  EndToEnd.test_old_index_is_a_gap
+  ok  EndToEnd.test_report
+  ok  Index.test_records_go_to_their_program
+  ok  Index.test_rules
+  ok  Versions.test_adobe_tracks
+  ok  Versions.test_branch_labels
+  ok  Versions.test_java_line
+  ok  Versions.test_only_fixed_releases_listed
+  ok  Versions.test_text_forms
+  ok  Versions.test_vtuple
+
+test_pve_changelog (7)
+  ok  Cross.test_current_and_unknown
+  ok  Cross.test_download_tries_branches
+  ok  Cross.test_first_fix_wins
+  ok  Cross.test_kernel_behind
+  ok  EndToEnd.test_report
+  ok  Parse.test_entries
+  ok  Parse.test_targets
+
+----------------------------------------------------------------------------------------------------
+Proxmox, sinais e exposição / Proxmox, signs and exposure: 24
+
+test_pve_robustez (14)
+  ok  AttackReadiness.test_backup_to_pbs_or_shared_storage_is_fine
+  ok  AttackReadiness.test_findings_from_the_lab
+  ok  AttackReadiness.test_guests_on_other_nodes_are_not_judged_by_this_nodes_history
+  ok  AttackReadiness.test_missing_security_repository
+  ok  AttackReadiness.test_web_interface_restricted_or_firewalled
+  ok  Containers.test_commands_are_read_only
+  ok  Containers.test_lab_containers
+  ok  Containers.test_pct_failures_are_explained
+  ok  Containers.test_security_check_skipped_when_pct_fails
+  ok  ManyVms.test_node_list_failure_falls_back_to_each_vm
+  ok  ManyVms.test_one_call_per_node_for_the_running_qemu
+  ok  NodeName.test_hostname_is_the_fallback_without_cluster_status
+  ok  NodeName.test_node_comes_from_cluster_status_even_if_hostname_differs
+  ok  NodeName.test_two_local_nodes_in_cluster_status_are_not_trusted
+
+test_sinais (6)
+  ok  Esxi.test_esxi_lab_signs
+  ok  Signs.test_auth_log_is_the_fallback
+  ok  Signs.test_clean_host_has_no_alarm
+  ok  Signs.test_extra_root_account_and_preload
+  ok  Signs.test_lab_signs
+  ok  Signs.test_never_writes_or_kills
+
+test_exposicao (4)
+  ok  Scan.test_no_dangerous_calls_in_the_scanner
+  ok  Scan.test_rate_is_limited
+  ok  Scan.test_services_are_identified_without_sending_anything_else
+  ok  Scan.test_targets_are_only_what_the_analyst_gave
+
+----------------------------------------------------------------------------------------------------
+Relatório e leitores offline / Report and offline readers: 107
+
+test_tema (4)
+  ok  Package.test_package_alone_can_rebuild_itself_for_the_host
+  ok  Theme.test_declared_type_readable
+  ok  Theme.test_signs_move_to_their_tab
+  ok  Theme.test_tabs_cover_and_print_script
+
+test_summary (12)
+  ok  Summary.test_declared_simulation_not_counted_as_read_error
+  ok  Summary.test_full_destination
+  ok  Summary.test_header_only
+  ok  Summary.test_mixed
+  ok  Summary.test_no_documents
+  ok  Summary.test_no_raw_data_or_active_content
+  ok  Summary.test_no_side_effect_events
+  ok  Summary.test_rejects_arguments
+  ok  Summary.test_structural_errors_never_emit_html
+  ok  Summary.test_thousand
+  ok  Summary.test_traceability
+  ok  Summary.test_verdict_and_missing_evidence_are_independent
+
+test_launch (12)
+  ok  Launch.test_batch_output
+  ok  Launch.test_closed_stdout_keeps_path
+  ok  Launch.test_demo
+  ok  Launch.test_demo_effects
+  ok  Launch.test_directory_input
+  ok  Launch.test_full_stdout_keeps_path
+  ok  Launch.test_malformed
+  ok  Launch.test_missing_folder
+  ok  Launch.test_missing_input
+  ok  Launch.test_repeat_and_stdin
+  ok  Launch.test_report_effects
+  ok  Launch.test_symlink
+
+test_reports (19)
+  ok  HardeningKittyEvidence.test_csv_alone_not_complete
+  ok  HardeningKittyEvidence.test_default_not_silent
+  ok  HardeningKittyEvidence.test_missing_provenance
+  ok  HardeningKittyEvidence.test_no_double_count
+  ok  HardeningKittyEvidence.test_unknown_flag
+  ok  Reports.test_cli
+  ok  Reports.test_cv_ignored
+  ok  Reports.test_duplicate_lynis
+  ok  Reports.test_empty
+  ok  Reports.test_hidden_values
+  ok  Reports.test_hk_empty_result
+  ok  Reports.test_hk_reused_output
+  ok  Reports.test_lynis_no_false_pass_count
+  ok  Reports.test_missing
+  ok  Reports.test_partial_batch
+  ok  Reports.test_skipped
+  ok  Reports.test_unicode_separators_do_not_split_rows
+  ok  Reports.test_unknown_gravity
+  ok  Reports.test_wrong_plan
+
+test_diagnostics (11)
+  ok  Troubleshooting.test_check_names_all_gaps
+  ok  Troubleshooting.test_code_location_and_redaction
+  ok  Troubleshooting.test_complete_controls
+  ok  Troubleshooting.test_csv_line
+  ok  Troubleshooting.test_error_never_counts_as_complete
+  ok  Troubleshooting.test_invalid_plan
+  ok  Troubleshooting.test_legacy_does_not_claim_control_coverage
+  ok  Troubleshooting.test_malformed_json
+  ok  Troubleshooting.test_missing_control_downgrades_receipt
+  ok  Troubleshooting.test_missing_receipt_has_every_gap
+  ok  Troubleshooting.test_wua_not_root_cause
+
+test_coverage_report (6)
+  ok  Coverage.test_bad_input
+  ok  Coverage.test_complete_still_blocked
+  ok  Coverage.test_duplicate
+  ok  Coverage.test_missing
+  ok  Coverage.test_nonfinal
+  ok  Coverage.test_rejected
+
+test_hk_coverage (12)
+  ok  Profiles.test_bad_plan
+  ok  Profiles.test_both_profiles
+  ok  Profiles.test_cli
+  ok  Profiles.test_empty_header_does_not_pass
+  ok  Profiles.test_extras_do_not_leak
+  ok  Profiles.test_legacy_mixing
+  ok  Profiles.test_missing_file
+  ok  Profiles.test_plan_required
+  ok  Profiles.test_reference_mismatch_is_local
+  ok  Profiles.test_same_count_different_ids
+  ok  Profiles.test_uncertain_origin
+  ok  Profiles.test_unknown_list_not_exported
+
+test_maintenance (8)
+  ok  Maintenance.test_duplicate_and_bad_codes
+  ok  Maintenance.test_failure_and_later_state
+  ok  Maintenance.test_history_is_not_state
+  ok  Maintenance.test_mixed_scope
+  ok  Maintenance.test_newer_operation_invalidates_old_state
+  ok  Maintenance.test_order_independent
+  ok  Maintenance.test_success_then_absent
+  ok  Maintenance.test_zero_offers
+
+test_check (4)
+  ok  Checklist.test_bad_inputs
+  ok  Checklist.test_complete
+  ok  Checklist.test_duplicate_unknown_or_wrong_type
+  ok  Checklist.test_each_field_blocks
+
+test_cli (9)
+  ok  OfflineCLI.test_byte_boundary
+  ok  OfflineCLI.test_closed_pipe
+  ok  OfflineCLI.test_complete_does_not_authorize
+  ok  OfflineCLI.test_examples_and_empty_workdir
+  ok  OfflineCLI.test_full_destination
+  ok  OfflineCLI.test_interrupt_pending_input
+  ok  OfflineCLI.test_maximum_scope
+  ok  OfflineCLI.test_scope_overflow
+  ok  OfflineCLI.test_untrusted_input_never_echoed
+
+test_effects (2)
+  ok  Effects.test_probe_detects_write_intent
+  ok  Effects.test_python_events
+
+test_continuity (8)
+  ok  Continuity.test_demo_from_reader
+  ok  Continuity.test_demo_has_no_handoff
+  ok  Continuity.test_large_mixed_batch
+  ok  Continuity.test_lynis_events
+  ok  Continuity.test_panel_runs_isolated
+  ok  Continuity.test_pve_gaps
+  ok  Continuity.test_snapshot
+  ok  Continuity.test_tabs
+
+----------------------------------------------------------------------------------------------------
+Total: 284
